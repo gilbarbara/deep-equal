@@ -102,8 +102,8 @@ function equalArrayBuffer(left: ArrayBufferView, right: ArrayBufferView) {
     return false;
   }
 
-  const view1 = new DataView(left.buffer);
-  const view2 = new DataView(right.buffer);
+  const view1 = new DataView(left.buffer, left.byteOffset, left.byteLength);
+  const view2 = new DataView(right.buffer, right.byteOffset, right.byteLength);
 
   let index = left.byteLength;
 

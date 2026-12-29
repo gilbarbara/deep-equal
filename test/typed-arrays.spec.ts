@@ -1,6 +1,26 @@
 import equal from '../src';
 
 describe('typed arrays', () => {
+  it('compares only the bytes in each subarray', () => {
+    const values = new Uint16Array([1, 2, 3, 4]);
+
+    expect(equal(values.subarray(0, 2), values.subarray(2))).toBe(false);
+    expect(equal(values.subarray(2), new Uint16Array([3, 4]))).toBe(true);
+  });
+
+  it('uses both DataView offsets', () => {
+    const left = new Uint8Array([1, 2, 3, 4]);
+    const right = new Uint8Array([9, 8, 2, 3]);
+
+    expect(equal(new DataView(left.buffer, 1, 2), new DataView(right.buffer, 2, 2))).toBe(true);
+  });
+
+  it('distinguishes buffers sharing a backing allocation', () => {
+    const bytes = Buffer.from('helloworld');
+
+    expect(equal(bytes.subarray(0, 5), bytes.subarray(5))).toBe(false);
+  });
+
   it.each([
     {
       description: 'two empty arrays of the same class are equal',
